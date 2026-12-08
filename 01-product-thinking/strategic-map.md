@@ -1,4 +1,3 @@
-[strategic-map.md](https://github.com/user-attachments/files/36060711/strategic-map.md)
 # Strategic Discovery Map (Module 1)
 
 ## Responses
