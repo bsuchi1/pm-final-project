@@ -1,0 +1,41 @@
+# Hypothesis & Success Metrics (Module 3)
+
+## Pre-work · Hypothesis check
+- **Role , who you are solving for (from M2):** A coordinator who assigns and reroutes drivers as conditions change.
+- **Goal , what this user is ultimately trying to achieve:** They want every driver to act on the current route as soon as it changes.
+- **Friction / moment of misery , the specific pain blocking their goal:** They reassign a route, the driver doesn't see it for 10 to 15 minutes and drives the wrong way, so the team runs on a WhatsApp group
+- **Current workaround , the external tool or manual process they rely on (M2):** The coordinator reassign the updated route in RouteLogic and posts the change in the WhatsApp group. Waits for the driver to confirm they've seen it and call or message again if there's no reply. The RouteLogic app takes 8-15 minutes to get caught up with the updates.
+- **Problem Hook , your one-sentence framing of the business crisis (M1):** We must restore frontline speed, because RouteLogic's complexity is driving coordinators to manual workarounds and enterprise customers to leaner competitors, putting customer retention and revenue at risk
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline logistics coordinators, Velocity makes urgent, everyday decisions faster with less admin work and fewer manual workarounds by letting them update shipments once, in the moment, while keeping advanced enterprise capabilities in the background. We must launch now, before workarounds become entrenched and enterprise accounts move to leaner competitors
+
+## Read your data snapshots
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _(not filled in)_
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** _(not filled in)_
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** _(not filled in)_
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** Not on its own. Coordinators) rarely use the Financial Reporting Suite (8%) or AI Predictive ETAs (23%), but low use doesn't prove these get in their way. Scheduling adoption (42%) doesn't match my moment of misery, which is a reassigned route reaching the driver too late. Coordinators are highly active on the Live Dispatch Board (91%) and Route Optimizer (85%), so their frustration more likely stems from reliability inside core tools than from clutter.
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** Not directly. The data tracks the planned daily workflow, not mid-shift reassignments or how long changes take to reach drivers. Route assignment takes 8.2 minutes against a 4-minute benchmark, which adds friction but doesn't show why the team uses WhatsApp. That explanation still rests on the interview (UXR-02) and BUG-2044. The largest time gap is compliance logging (14.6 vs. 3 minutes), a separate pain point worth testing. My persona doesn't appear to avoid RouteLogic altogether; they bypass it for one urgent task: getting route changes to drivers.
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** The closest cell is Coordinators × Core Dispatch at 4.1, the CSAT does not confirm that route-change delivery is a major dissatisfier. The NPS trend supports urgency: coordinator NPS fell 30 points in two years, from +18 to −12, while daily time lost to workarounds rose from about 9 to 31 minutes. Four of five accounts now cite complexity as a churn reason, compared with 1 of 8 before. These trends justify acting on my Problem Hook now, but they do not show that delayed route updates caused them.
+
+## Step 3 · Craft your hypothesis
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** The persona's friction is the delay in getting a reassigned route to the driver
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** BUG-2044 (Critical): reassignments take 8 to 15 minutes to reach the driver app, Coordinator NPS fell from +18 to −12, a 30-point drop.
+Daily time lost to manual workarounds rose from about 9 to 31 minutes.
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** Role: A fleet dispatcher at a mid-size 3PL who assigns and reroutes drivers as conditions change (UXR-02).
+
+Goal: Every driver acts on the current route as soon as it changes.
+
+Friction confirmed: A reassigned route takes 8 to 15 minutes to reach the driver app, with no push notification (BUG-2044, Critical). Drivers act on stale routes, so the team runs a WhatsApp group as "the real system" (UXR-02).
+
+What the reconciliation did and didn't confirm
+
+Confirmed: the delay itself (BUG-2044), and the wider cost of workarounds. Coordinator NPS fell from +18 to −12, and daily time lost to manual workarounds rose from about 9 to 31 minutes.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:** Velocity removes the 8 to 15 minute delay before a dispatcher's route change reaches the driver, which forces the team to relay every change through a WhatsApp group.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Dispatchers stop relaying route changes through the WhatsApp group and rely on RouteLogic alone, because drivers receive changes immediately and the dispatcher can see who has acknowledged them.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** The median time from route reassignment to driver acknowledgment in the app.
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Managers' daily use of the Financial Reporting Suite
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** Run a time-boxed pilot of about 4 weeks, with a few accounts and a pre-set decision rule. Four weeks gives roughly 20 working shifts per dispatcher, enough to see a median and a 90th percentile. The figures below are proposed thresholds, so adjust them once you have the baseline.
+
+Before you start: measure the baseline for 1 to 2 weeks (time from reassignment to driver acknowledgment, and the share of changes followed by a WhatsApp message). Today nobody tracks it.
+
+Minimum sample: 3 to 5 accounts, at least 10 dispatchers and a few hundred reassignments. Include at least one rural or weak-signal fleet, since offline conditions are where the fix is likeliest to fail.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on the Critical delay bug (BUG-2044: route changes take 8 to 15 minutes to reach drivers), a fleet dispatcher's account that the team runs a WhatsApp group as "the real system" (UXR-02), and a coordinator NPS drop from +18 to −12 with daily workaround time up from about 9 to 31 minutes, I believe that delivering route changes to drivers immediately and showing who has acknowledged them for fleet dispatchers at mid-size 3PLs will result in dispatchers making route changes in RouteLogic instead of relaying them through WhatsApp, as measured by a 40% reduction in median time from reassignment to driver acknowledgment. I will protect managers' daily use of the Financial Reporting Suite (86%) and will make a go/no-go decision after a 4-week pilot.
